@@ -17,11 +17,12 @@ const showMultiply = async () => {
     console.log(resultaat);
     resultaat = await multiply(resultaat, 2);
     console.log(resultaat);
-    throw new Error("Foutboodschap");
+    throw new Error("Error-test");
     resultaat = await multiply(resultaat, 2);
     console.log(resultaat);
-  } catch (fout) {
-    console.fout("Er is een fout opgetreden:", fout.message);
+  } catch (error) {
+    console.error("Er is een fout opgetreden:", error.message);
   }
 };
 showMultiply();
+// na de error stopt de code direct, maar omdat ik er een trycatch op heb gezet gaat het door naar de catch en crasht de pagina niet. in de crash staat dan een error boodschap.
